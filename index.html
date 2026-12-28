@@ -1,51 +1,444 @@
-<!doctype html><html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#111a24"><title>SPORT SAVAR M</title>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b121a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>SPORT SAVAR M</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#111a24;color:white;font-family:Tahoma,Arial;touch-action:none}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:fixed;inset:0;pointer-events:none}#hud.prestart #top,#hud.prestart #hint,#hud.prestart #bottom,#hud.prestart #action{display:none}.panel{background:#101820c9;border:1px solid #ffffff45;border-radius:13px;padding:9px 12px;backdrop-filter:blur(8px);font-size:13px}
-#top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}
-#fuelbar{height:7px;background:#ffffff25;border-radius:9px;margin-top:6px;overflow:hidden}#fuelinner{height:100%;width:100%;background:#55d68b}
-#hint{position:absolute;top:calc(env(safe-area-inset-top) + 68px);left:10px;max-width:60%;font-size:11px;line-height:1.6}
-#bottom{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 12px;gap:8px}
-.controls,#pedals{display:flex;gap:8px;pointer-events:auto}.ctrl,.pedal{width:60px;height:60px;border:1px solid #ffffff70;background:#172b3ddd;color:white;touch-action:none;font-size:17px}
-.ctrl{border-radius:50%;font-size:23px}.pedal{border-radius:15px;font-weight:bold}
-#action{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 82px);left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto;white-space:nowrap}
-.small{padding:9px 12px;border:1px solid #ffffff60;border-radius:12px;background:#172b3ddd;color:white;touch-action:manipulation}
-#overlay,#garage{position:fixed;inset:0;background:#07111dee;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
-#garage{display:none;z-index:6}.card{width:min(440px,100%);background:#152331;border:1px solid #ffffff35;border-radius:20px;padding:22px}
-h1{color:#8bd5ff;margin:0 0 8px}p{line-height:1.9;color:#d4e0e9;font-size:13px}.primary{background:#168bd2;color:white;border:0;border-radius:12px;padding:13px;width:100%;font-size:16px}
-#toast{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);display:none;background:#101820ed;border:1px solid #ffffff55;padding:12px 16px;border-radius:12px;text-align:center;max-width:85%;font-size:13px}
-#showroom{text-align:center;max-width:440px;background:#142332ed}
-.vehicle-name{font-size:23px;font-weight:bold;color:#8bd5ff;margin:18px 0 5px}
-.vehicle-sub{font-size:13px;color:#d4e0e9}
-.picker{display:flex;justify-content:center;gap:14px;margin:18px 0}
-.picker .small{min-width:76px;font-size:19px;padding:12px}
-.inspect-hint{font-size:11px;color:#aebdca;margin:8px 0 16px}
-@media(max-width:420px){.ctrl,.pedal{width:55px;height:55px}.panel{font-size:11px;padding:8px}}
-</style></head><body>
-<div id="game"></div><div id="hud" class="prestart">
-<div id="top"><div class="panel">⛽ بنزین: <b id="fueltext">100%</b><div id="fuelbar"><div id="fuelinner"></div></div></div><div class="panel">سرعت: <b id="speedtext">0</b> km/h</div></div>
-<div id="hint" class="panel">SPORT SAVAR M<br>تعمیرگاه و انتخاب ماشین</div>
-<div id="action"><button class="small" id="exitBtn">پیاده‌شدن</button><button class="small" id="garageBtn">تعمیرگاه</button></div>
-<div id="bottom"><div class="controls"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><div id="pedals"><button class="pedal" id="brake">ترمز</button><button class="pedal" id="gas">گاز</button></div></div><div id="toast"></div></div>
-<div id="overlay"><div class="card" id="showroom">
-<h1>گاراژ SPORT SAVAR M</h1>
-<p>وارد تعمیرگاه شو؛ ماشین‌ها رو انتخاب کن، دورشون بچرخ و بررسی کن، بعد رانندگی رو شروع کن.</p>
-<div class="vehicle-name" id="vehicleName">پیکان آبی</div>
-<div class="vehicle-sub" id="vehicleInfo">سدان کلاسیک ایرانی</div>
-<div class="picker">
-<button class="small" id="prevCar" aria-label="ماشین قبلی">ماشین قبلی</button>
-<button class="small" id="nextCar" aria-label="ماشین بعدی">ماشین بعدی</button>
+/* ===== Global mobile-safe base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+html, body, #game {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b121a;
+  color: #e8f0f6;
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ===== Screens ===== */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 20;
+  background: linear-gradient(160deg, #071018 0%, #12202e 55%, #0d1824 100%);
+}
+.screen.active { display: flex; }
+
+.logo {
+  font-size: clamp(28px, 8vw, 42px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #7ec8ff;
+  text-shadow: 0 0 28px rgba(80, 180, 255, 0.45);
+  margin-bottom: 6px;
+}
+.logo span { color: #f0c14b; }
+.tagline {
+  font-size: 13px;
+  color: #9bb0c2;
+  margin-bottom: 28px;
+}
+
+.menu-btn {
+  width: min(280px, 86vw);
+  padding: 14px 18px;
+  margin: 7px 0;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  background: rgba(22, 38, 55, 0.85);
+  color: #e8f0f6;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 0.15s, transform 0.1s;
+}
+.menu-btn:active { transform: scale(0.97); background: rgba(30, 55, 80, 0.95); }
+.menu-btn.primary {
+  background: linear-gradient(135deg, #168bd2, #0e6eab);
+  border-color: transparent;
+  color: #fff;
+}
+.menu-btn.gold {
+  background: linear-gradient(135deg, #c9a227, #a07d15);
+  border-color: transparent;
+  color: #1a1200;
+}
+
+/* ===== Garage / Inspection ===== */
+#garageScreen {
+  background: rgba(6, 12, 20, 0.92);
+  justify-content: flex-end;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 18px);
+}
+.garage-panel {
+  width: min(460px, 96vw);
+  background: rgba(18, 30, 42, 0.92);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 20px;
+  padding: 18px 16px 16px;
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+.vehicle-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #8bd5ff;
+  margin: 0 0 4px;
+}
+.vehicle-info {
+  font-size: 12px;
+  color: #a8bcd0;
+  margin-bottom: 12px;
+}
+.spec-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 11px;
+  color: #c5d4e0;
+  margin-bottom: 14px;
+}
+.spec-row span { background: rgba(255,255,255,0.07); padding: 4px 10px; border-radius: 8px; }
+
+.picker-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.small-btn {
+  min-width: 72px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  background: rgba(25, 42, 60, 0.9);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.small-btn:active { background: rgba(40, 70, 100, 0.95); }
+
+.inspect-hint {
+  font-size: 11px;
+  color: #8fa3b5;
+  margin: 10px 0 14px;
+  line-height: 1.5;
+}
+
+/* ===== HUD ===== */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: none;
+}
+#hud.visible { display: block; }
+
+.panel {
+  background: rgba(12, 20, 30, 0.78);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 13px;
+  padding: 8px 12px;
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+}
+
+#top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#fuelbar {
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 6px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+#fuelinner {
+  height: 100%;
+  width: 100%;
+  background: #55d68b;
+  transition: width 0.2s, background 0.3s;
+}
+
+#hint {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 70px);
+  left: 10px;
+  max-width: 55%;
+  font-size: 11px;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+
+#action {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 88px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+#bottom {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 12px;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.controls, #pedals {
+  display: flex;
+  gap: 8px;
+}
+.ctrl, .pedal {
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(20, 38, 58, 0.88);
+  color: white;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.ctrl { border-radius: 50%; font-size: 24px; }
+.pedal { border-radius: 14px; font-weight: 700; font-size: 15px; }
+.ctrl:active, .pedal:active { background: rgba(40, 80, 120, 0.95); }
+
+.action-btn {
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  background: rgba(20, 38, 58, 0.88);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#toast {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  background: rgba(12, 20, 30, 0.92);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 12px 18px;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 85%;
+  font-size: 13px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Settings modal */
+#settingsModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 40;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#settingsModal.open { display: flex; }
+.settings-card {
+  width: min(340px, 92vw);
+  background: #152331;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 18px;
+  padding: 20px;
+}
+.settings-card h2 { margin: 0 0 16px; color: #8bd5ff; font-size: 18px; }
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.toggle {
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: #334;
+  position: relative;
+  cursor: pointer;
+  border: none;
+}
+.toggle.on { background: #168bd2; }
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+.toggle.on::after { left: 23px; }
+
+@media (max-width: 420px) {
+  .ctrl, .pedal { width: 56px; height: 56px; }
+  .panel { font-size: 12px; padding: 7px 10px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .ctrl, .pedal { width: 48px; height: 48px; font-size: 16px; }
+  #bottom { bottom: calc(env(safe-area-inset-bottom) + 6px); }
+  #action { bottom: calc(env(safe-area-inset-bottom) + 62px); }
+}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- ===== MAIN MENU ===== -->
+<div id="mainMenu" class="screen active">
+  <div class="logo">SPORT <span>SAVAR</span> M</div>
+  <div class="tagline">شبیه‌ساز رانندگی ایرانی • موبایل</div>
+  <button class="menu-btn primary" id="btnStart">شروع بازی</button>
+  <button class="menu-btn" id="btnGarage">گاراژ و انتخاب ماشین</button>
+  <button class="menu-btn" id="btnSettings">تنظیمات</button>
+  <button class="menu-btn" id="btnSoundToggle">صدا: روشن</button>
 </div>
-<div class="picker">
-<button class="small" id="rotateLeft" aria-label="چرخش چپ">چرخش چپ ↶</button>
-<button class="small" id="rotateRight" aria-label="چرخش راست">چرخش راست ↷</button>
+
+<!-- ===== GARAGE / INSPECTION ===== -->
+<div id="garageScreen" class="screen">
+  <div class="garage-panel">
+    <div class="vehicle-name" id="vehicleName">پیکان</div>
+    <div class="vehicle-info" id="vehicleInfo">سدان کلاسیک ایرانی</div>
+    <div class="spec-row">
+      <span id="specPower">قدرت: —</span>
+      <span id="specFuel">مصرف: —</span>
+      <span id="specYear">سال: —</span>
+    </div>
+    <div class="picker-row">
+      <button class="small-btn" id="prevCar">◀ قبلی</button>
+      <button class="small-btn" id="nextCar">بعدی ▶</button>
+    </div>
+    <div class="picker-row">
+      <button class="small-btn" id="rotateLeft">↶ چرخش</button>
+      <button class="small-btn" id="rotateRight">چرخش ↷</button>
+      <button class="small-btn" id="zoomIn">+</button>
+      <button class="small-btn" id="zoomOut">−</button>
+    </div>
+    <p class="inspect-hint">با انگشت روی صفحه بکش تا ماشین را بچرخانی. زوم هم کار می‌کند.</p>
+    <button class="menu-btn primary" id="btnDrive" style="width:100%;margin:0">شروع رانندگی 🚗</button>
+    <button class="menu-btn" id="btnBackMenu" style="width:100%;margin-top:8px;font-size:14px">بازگشت به منو</button>
+  </div>
 </div>
-<p class="inspect-hint">با دکمه‌ها یا کشیدن انگشت روی صفحه، ماشین رو از زوایای مختلف بررسی کن.</p>
-<button class="primary" id="start">شروع بازی 🚗</button>
-</div></div>
-<div id="garage"><div class="card"><h1>تعمیرگاه ایرانی 🔧</h1><p>سوخت‌گیری و تعمیر آزمایشی رایگان است.</p><button class="primary" id="refuel">پر کردن باک + تعمیر</button><br><br><button class="small" id="closeGarage">بازگشت به بازی</button></div></div>
-<script type="module" src="./game.js"></script></body></html>
+
+<!-- ===== HUD ===== -->
+<div id="hud">
+  <div id="top">
+    <div class="panel">⛽ بنزین: <b id="fueltext">100%</b>
+      <div id="fuelbar"><div id="fuelinner"></div></div>
+    </div>
+    <div class="panel">سرعت: <b id="speedtext">0</b> km/h</div>
+  </div>
+  <div id="hint" class="panel">SPORT SAVAR M<br>گاز / ترمز / فرمان لمسی</div>
+  <div id="action">
+    <button class="action-btn" id="exitBtn">پیاده‌شدن</button>
+    <button class="action-btn" id="garageBtn">تعمیرگاه</button>
+  </div>
+  <div id="bottom">
+    <div class="controls">
+      <button class="ctrl" id="left">◀</button>
+      <button class="ctrl" id="right">▶</button>
+    </div>
+    <div id="pedals">
+      <button class="pedal" id="brake">ترمز</button>
+      <button class="pedal" id="gas">گاز</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<!-- ===== REPAIR SHOP MODAL ===== -->
+<div id="repairModal" class="screen" style="background:rgba(5,10,18,0.88);z-index:25">
+  <div class="garage-panel" style="text-align:right">
+    <h2 style="margin:0 0 12px;color:#8bd5ff;text-align:center">تعمیرگاه ایرانی 🔧</h2>
+    <p style="font-size:13px;color:#c5d4e0;line-height:1.7;margin:0 0 16px">
+      سوخت‌گیری و تعمیر رایگان آزمایشی است.<br>
+      وضعیت فعلی: <b id="condText">سالم</b> • بنزین: <b id="repairFuel">100%</b>
+    </p>
+    <button class="menu-btn primary" id="refuelBtn" style="width:100%">پر کردن باک + تعمیر</button>
+    <button class="menu-btn" id="changeCarBtn" style="width:100%">تعویض ماشین</button>
+    <button class="menu-btn" id="closeRepair" style="width:100%;margin-top:6px">بازگشت به جاده</button>
+  </div>
+</div>
+
+<!-- ===== SETTINGS ===== -->
+<div id="settingsModal">
+  <div class="settings-card">
+    <h2>تنظیمات</h2>
+    <div class="setting-row">
+      <span>صدا</span>
+      <button class="toggle on" id="toggleSound" aria-label="صدا"></button>
+    </div>
+    <div class="setting-row">
+      <span>سایه</span>
+      <button class="toggle on" id="toggleShadows" aria-label="سایه"></button>
+    </div>
+    <div class="setting-row">
+      <span>کیفیت</span>
+      <select id="qualitySelect" style="background:#1a2a3a;color:#fff;border:1px solid #445;border-radius:8px;padding:6px 10px">
+        <option value="high">بالا</option>
+        <option value="medium" selected>متوسط</option>
+        <option value="low">پایین</option>
+      </select>
+    </div>
+    <button class="menu-btn primary" id="closeSettings" style="width:100%;margin-top:18px">بستن</button>
+  </div>
+</div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>
