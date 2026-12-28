@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sport Savar M</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:Tahoma,Arial;color:#fff}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.panel{background:#101820bb;border:1px solid #ffffff30;border-radius:14px;padding:10px 13px;backdrop-filter:blur(8px)}
+#top{position:absolute;top:12px;right:12px;display:flex;gap:8px;align-items:flex-start}
+#fuel{min-width:132px}#fuelbar{height:7px;background:#ffffff25;border-radius:9px;margin-top:7px;overflow:hidden}#fuelinner{height:100%;width:100%;background:#55d68b}
+#hint{position:absolute;top:12px;left:12px;max-width:48%;font-size:12px}
+#bottom{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 16px}
+.controls{display:flex;gap:12px;pointer-events:auto}.ctrl{width:64px;height:64px;border-radius:50%;border:1px solid #ffffff60;background:#142332cc;color:white;font-size:23px;touch-action:none}
+#pedals{display:flex;gap:10px;pointer-events:auto}.pedal{width:65px;height:65px;border-radius:16px;border:1px solid #ffffff60;background:#142332dd;color:white;font-weight:bold;touch-action:none}
+#action{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);pointer-events:auto;display:flex;gap:8px}
+.small{padding:9px 13px;border:1px solid #ffffff50;border-radius:12px;background:#172b3ddd;color:white}
+#overlay{position:fixed;inset:0;background:#07111ddd;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.card{width:min(440px,100%);background:#152331;border:1px solid #ffffff30;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0009}
+h1{margin:0 0 8px;color:#8bd5ff}p{line-height:1.9;color:#d4e0e9;font-size:14px}
+button{cursor:pointer} .primary{background:#168bd2;color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:bold;width:100%;font-size:16px}
+#garage{display:none;position:fixed;inset:0;background:#07111deF;z-index:4;padding:22px;overflow:auto}
+#garage .card{margin:5vh auto} .tag{display:inline-block;background:#26465d;padding:5px 9px;border-radius:8px;margin:3px;font-size:12px}
+@media(max-width:600px){#hint{max-width:42%;font-size:10px}.ctrl{width:58px;height:58px}.pedal{width:59px;height:59px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div id="top">
+  <div class="panel"><div>⛽ بنزین: <b id="fueltext">100%</b></div><div id="fuelbar"><div id="fuelinner"></div></div></div>
+  <div class="panel">سرعت: <b id="speed">0</b> km/h</div>
+ </div>
+ <div id="hint" class="panel">SPORT SAVAR M<br>WASD یا دکمه‌های لمسی برای رانندگی</div>
+ <div id="action"><button class="small" id="exitBtn">پیاده‌شدن</button><button class="small" id="garageBtn">تعمیرگاه</button></div>
+ <div id="bottom">
+  <div class="controls"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
+  <div id="pedals"><button class="pedal" id="brake">ترمز</button><button class="pedal" id="gas">گاز</button></div>
+ </div>
+</div>
+<div id="overlay"><div class="card">
+<h1>SPORT SAVAR M</h1><p>جهان آزاد سه‌بعدی با پیکان آبی. رانندگی کن، بنزین را مدیریت کن و هر وقت لازم شد از ماشین پیاده شو یا به تعمیرگاه برو.</p>
+<div class="tag">جهان آزاد</div><div class="tag">سیستم سوخت</div><div class="tag">تعمیرگاه ایرانی</div>
+<p style="font-size:12px">نسخه ۰.۱ آزمایشی است و برای اجرا به اینترنت نیاز دارد تا Three.js بارگذاری شود.</p>
+<button class="primary" id="start">شروع رانندگی</button>
+</div></div>
+<div id="garage"><div class="card"><h1>تعمیرگاه ایرانی 🔧</h1><p>پیکان آبی شما در تعمیرگاه است. سوخت‌گیری و تعمیر بدنه در نسخه آزمایشی فعال است.</p>
+<div class="tag">پیکان آبی</div><div class="tag">بنزین معمولی</div><p>هزینه سوخت: رایگان در نسخه آزمایشی</p>
+<button class="primary" id="refuel">پر کردن باک + تعمیر</button><br><br><button class="small" id="closeGarage">بازگشت به بازی</button>
+</div></div>
+<script type="module" src="./game.js"></script>
+</body></html>
